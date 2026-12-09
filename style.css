@@ -182,3 +182,10 @@
 @keyframes blueWorldMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:600px){.production-float{left:10px;bottom:10px;min-width:min(285px,calc(100vw - 20px));max-width:calc(100vw - 20px)}.production-float-toggle{padding:10px 12px}.production-marquee-track{animation-duration:14s}}
 @media(prefers-reduced-motion:reduce){.production-marquee-track{animation:none;transform:none}.production-marquee-track span:nth-child(2){display:none}}
+
+
+/* Fotografías reales optimizadas del catálogo original */
+.catalog-photo{position:relative;z-index:1;width:84%;height:76%;background-repeat:no-repeat;background-size:500% 400%;border:1px solid rgba(255,255,255,.2);border-radius:16px;box-shadow:0 22px 28px rgba(0,0,0,.72),0 0 22px rgba(23,107,255,.18);transform:perspective(650px) rotateY(-8deg) rotateX(4deg);overflow:hidden}
+.catalog-photo:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(145deg,rgba(255,255,255,.13),transparent 35%,rgba(0,0,0,.12));pointer-events:none}
+.imported-art:has(.catalog-photo):before{opacity:.35}
+@media(max-width:600px){.catalog-photo{width:88%;height:78%;border-radius:12px}}
