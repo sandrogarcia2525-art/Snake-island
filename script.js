@@ -29,7 +29,8 @@ function renderImportedCatalog(){
     const orb=document.createElement('span');orb.className='catalog-3d-orb';orb.setAttribute('aria-hidden','true');
     const face=document.createElement('strong');face.textContent=product.name;
     object.append(orb,face);
-    const photoIndex=window.SNAKE_CATALOG_PHOTOS?.index?.[product.id];
+    const photoKey=String(product.photoId||'').replace(/^photo-/,'');
+    const photoIndex=window.SNAKE_CATALOG_PHOTOS?.index?.[photoKey]??window.SNAKE_CATALOG_PHOTOS?.index?.[product.id];
     if(Number.isInteger(photoIndex)){
       const photo=document.createElement('div');photo.className='catalog-photo';
       photo.setAttribute('role','img');photo.setAttribute('aria-label','Fotografía de '+product.name);
