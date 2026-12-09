@@ -1,8 +1,9 @@
 const { list, put } = require("@vercel/blob");
+const seed = require("../catalog-products.js");
 
 async function readCatalog(token) {
   const found = await list({ prefix: "snake-island/catalog.json", token });
-  if (!found.blobs.length) throw new Error("No existe un inventario compartido en Blob.");
+  if (!found.blobs.length) return seed.map(product => ({ ...product }));
   const response = await fetch(found.blobs[0].url, { cache: "no-store" });
   if (!response.ok) throw new Error("No se pudo leer el inventario.");
   const data = await response.json();
