@@ -12,7 +12,8 @@ filters.forEach(button=>button.addEventListener('click',()=>{
   document.querySelectorAll('.product-card').forEach(card=>{card.hidden=category!=='all'&&card.dataset.category!==category});
 }));
 
-const checkoutCatalog=Object.fromEntries((window.SNAKE_CATALOG_PRODUCTS||[]).map(product=>[product.name,{price:product.price,units:1,category:product.category,stock:product.stock}]));
+let checkoutCatalog={};
+function indexCheckoutCatalog(){checkoutCatalog=Object.fromEntries((window.SNAKE_CATALOG_PRODUCTS||[]).map(product=>[product.name,{id:product.id,price:Number(product.price),units:Number(product.units)||1,category:product.category,stock:Number(product.stock)||0}]));}
 
 function renderImportedCatalog(){
   const grid=document.querySelector('#product-grid');
@@ -34,8 +35,8 @@ function renderImportedCatalog(){
     const heading=document.createElement('h3');heading.textContent=product.name;nameWrap.append(small,heading);
     const price=document.createElement('strong');price.textContent=money(product.price)+' MXN';info.append(nameWrap,price);
     const description=document.createElement('p');description.className='product-price-detail';description.textContent=product.description||'Artículo de la colección Snake Island × Blue Worlds.';
-    const stock=document.createElement('p');stock.className='stock-line';stock.textContent='EXISTENCIAS EN ARCHIVO: '+product.stock.toLocaleString('es-MX');
-    const add=document.createElement('button');add.className='add-button';add.dataset.product=product.name;add.type='button';add.textContent='AÑADIR A LA BOLSA';
+    const available=Math.max(0,Number(product.stock)||0);const stock=document.createElement('p');stock.className='stock-line';stock.textContent='EXISTENCIAS DISPONIBLES: '+available.toLocaleString('es-MX');
+    const add=document.createElement('button');add.className='add-button';add.dataset.product=product.name;add.type='button';add.textContent=available>0?'AÑADIR A LA BOLSA':'AGOTADO';add.disabled=available<=0;
     const plus=document.createElement('span');plus.textContent='+';add.append(plus);
     card.append(art,info,description,stock,add);fragment.append(card);
   });
@@ -66,7 +67,7 @@ function renderCart(){
       const qty=document.createElement('b');qty.textContent=String(entry.quantity);
       const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','Aumentar cantidad');
       minus.addEventListener('click',()=>{entry.quantity--;if(entry.quantity<=0)cart.splice(index,1);renderCart()});
-      plus.addEventListener('click',()=>{if(entry.quantity<20){entry.quantity++;renderCart()}});
+      plus.addEventListener('click',()=>{const stock=checkoutCatalog[entry.name]?.stock??0;const units=entry.units||1;if(entry.quantity<20&&(entry.quantity+1)*units<=stock){entry.quantity++;renderCart()}else showToast('EXISTENCIAS INSUFICIENTES')});
       controls.append(minus,qty,plus);item.append(title,controls);list.append(item);
     });
   }
@@ -85,11 +86,13 @@ function addCatalogItem(name){
     if(sizes.length!==info.units||sizes.some(value=>!['chica','mediana','grande'].includes(value))){alert('Debes indicar exactamente '+info.units+' talla(s): chica, mediana o grande.');return}
   }
   const same=cart.find(item=>item.name===name&&JSON.stringify(item.sizes||[])===JSON.stringify(sizes));
-  if(same){if(same.quantity>=20){alert('Máximo 20 paquetes por línea.');return}same.quantity++}
-  else cart.push({name,price:info.price,units:info.units,category:info.category,sizes,quantity:1});
+  const nextQuantity=(same?.quantity||0)+1;
+  if(nextQuantity>20){alert('Máximo 20 paquetes por línea.');return}
+  if(info.stock<=0||nextQuantity*info.units>info.stock){alert('No hay existencias suficientes de '+name+'.');return}
+  if(same){same.quantity=nextQuantity}else cart.push({name,price:info.price,units:info.units,category:info.category,sizes,quantity:1});
   renderCart();dialog?.showModal();showToast('ARTÍCULO AÑADIDO A TU BOLSA');
 }
-document.querySelectorAll('.add-button[data-product]').forEach(button=>button.addEventListener('click',()=>addCatalogItem(button.dataset.product)));
+document.querySelector('#product-grid')?.addEventListener('click',event=>{const button=event.target.closest('.add-button[data-product]');if(button&&!button.disabled)addCatalogItem(button.dataset.product)});
 document.querySelectorAll('.inquiry-button').forEach(button=>button.addEventListener('click',()=>{
   const product=button.dataset.inquiry||'producto Merch Green';
   const message='Hola, usted está alcanzando el mundo azul. Quiero consultar precio, existencias y fotografías disponibles de '+product+' de Snake Island × Blue Worlds.';
@@ -100,8 +103,27 @@ document.querySelector('#cart-close')?.addEventListener('click',()=>dialog?.clos
 dialog?.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
 document.querySelector('#cart-clear')?.addEventListener('click',()=>{cart.length=0;renderCart()});
 const year=document.querySelector('#year');if(year)year.textContent=new Date().getFullYear();
+indexCheckoutCatalog();
 renderImportedCatalog();
 renderCart();
+
+// El catálogo compartido de Vercel Blob es la fuente prioritaria de precios y existencias.
+async function refreshSharedCatalog(){
+  try{
+    const response=await fetch('/api/catalog',{cache:'no-store',headers:{Accept:'application/json'}});
+    if(!response.ok)return;
+    const data=await response.json();
+    if(!Array.isArray(data.products)||!data.products.length)return;
+    const valid=data.products.filter(product=>product&&product.name&&Number.isFinite(Number(product.price))&&Number(product.price)>0);
+    if(!valid.length)return;
+    window.SNAKE_CATALOG_PRODUCTS=valid.map(product=>({...product,price:Number(product.price),stock:Math.max(0,Number(product.stock)||0),units:Math.max(1,Number(product.units)||1)}));
+    indexCheckoutCatalog();
+    cart.forEach(item=>{const current=checkoutCatalog[item.name];if(current)item.price=current.price});
+    renderImportedCatalog();
+    renderCart();
+  }catch(error){console.warn('Se conserva el catálogo local: no fue posible actualizar el inventario compartido.',error)}
+}
+refreshSharedCatalog();
 
 function orderLines(){return cart.map(item=>'- '+item.name+' × '+item.quantity+(item.sizes?.length?' / tallas por paquete: '+item.sizes.join(', '):'')+' — '+money(item.price*item.quantity))}
 function orderTotal(){return cart.reduce((sum,item)=>sum+item.price*item.quantity,0)}
