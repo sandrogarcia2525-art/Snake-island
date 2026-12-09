@@ -28,7 +28,15 @@ function renderImportedCatalog(){
     const object=document.createElement('div');object.className='catalog-3d-object';
     const orb=document.createElement('span');orb.className='catalog-3d-orb';orb.setAttribute('aria-hidden','true');
     const face=document.createElement('strong');face.textContent=product.name;
-    object.append(orb,face);art.append(tag,object);
+    object.append(orb,face);
+    const photoIndex=window.SNAKE_CATALOG_PHOTOS?.index?.[product.id];
+    if(Number.isInteger(photoIndex)){
+      const photo=document.createElement('div');photo.className='catalog-photo';
+      photo.setAttribute('role','img');photo.setAttribute('aria-label','Fotografía de '+product.name);
+      photo.style.backgroundImage='url("'+window.SNAKE_CATALOG_PHOTOS.sprite+'")';
+      photo.style.backgroundPosition=((photoIndex%5)*25)+'% '+(Math.floor(photoIndex/5)*(100/3))+'%';
+      art.append(tag,photo);
+    }else{art.append(tag,object);}
     const number=document.createElement('span');number.className='art-index';number.textContent=labels[product.category]||'BLUE WORLDS';art.append(number);
     const info=document.createElement('div');info.className='product-info';
     const nameWrap=document.createElement('div');const small=document.createElement('small');small.textContent=labels[product.category]||'BLUE WORLDS';
