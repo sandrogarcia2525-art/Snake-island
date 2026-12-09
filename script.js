@@ -23,6 +23,8 @@ const checkoutCatalog={
  'SUÉTERES 3 PIEZAS':{price:2800,units:3,category:'wear'},
  'DONUTS 5 PIEZAS':{price:2500,units:5,category:'merch-green'},
  'DONUTS 10 PIEZAS':{price:4500,units:10,category:'merch-green'},
+ 'PEPE 1 PIEZA':{price:1000,units:1,category:'merch-green'},
+ 'PEPE MEDIA PIEZA':{price:500,units:0.5,category:'merch-green'},
  'CUADRO 1 PIEZA':{price:200,units:1,category:'merch-green'},
  'ESTAMPILLA GREEN 1 PIEZA':{price:25,units:1,category:'merch-green'}
 };
