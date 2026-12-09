@@ -45,7 +45,7 @@
 </section>
 
 <section class="statement"><div class="smiley yellow statement-face" aria-hidden="true"><i></i><i></i><b></b></div><p>YOUR WORLD.<br><strong>YOUR RULES.</strong></p><div class="smiley purple statement-face second" aria-hidden="true"><i></i><i></i><b></b></div></section>
-<section class="contact" id="contact"><div class="section-kicker">03 / SAY HELLO</div><div class="contact-row"><h2>SEE YOU<br><em>OUT THERE.</em></h2><div><p>¿Quieres conocer la colección o preguntar por próximos lanzamientos?</p><a href="mailto:shinnygrow666@gmail.com">SHINNYGROW666@GMAIL.COM ↗</a><small>Contacto oficial de Snake Island × Blue Worlds.</small><div class="contact-directory"><h3>DIRECTORIO DE DIRECTIVOS</h3><p>Contacto telefónico</p><a href="tel:+4181516612">+4181516612 ↗</a></div></div></div><div class="contact-word">BLUE WORLDS®</div></section>
+<section class="contact" id="contact"><div class="section-kicker">03 / SAY HELLO</div><div class="contact-row"><h2>SEE YOU<br><em>OUT THERE.</em></h2><div><p>¿Quieres conocer la colección o preguntar por próximos lanzamientos?</p><a href="mailto:shinnygrow666@gmail.com">SHINNYGROW666@GMAIL.COM ↗</a><a class="whatsapp-contact" href="https://wa.me/524181516612?text=Hola%2C%20usted%20est%C3%A1%20alcanzando%20el%20mundo%20azul.%20Quiero%20hacer%20un%20pedido%20de%20Snake%20Island%20%C3%97%20Blue%20Worlds." target="_blank" rel="noopener noreferrer">HACER PEDIDO POR WHATSAPP ↗</a><small>Contacto oficial de Snake Island × Blue Worlds.</small><div class="contact-directory"><h3>DIRECTORIO DE DIRECTIVOS</h3><p>Contacto telefónico</p><a href="tel:+4181516612">+4181516612 ↗</a></div></div></div><div class="contact-word">BLUE WORLDS®</div></section>
 </main>
 <footer><a class="brand" href="#home"><span>SNAKE ISLAND</span><small>PRESENTA</small><b>BLUE WORLDS</b></a><span>© <b id="year"></b> SNAKE ISLAND × BLUE WORLDS</span><a href="#home">BACK TO TOP ↑</a><button id="admin-open" type="button" class="admin-entry">ADMIN ↗</button></footer>
 <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title"><div class="cart-head"><div><small>BLUE WORLDS / YOUR SELECTION</small><h2 id="cart-title">YOUR BAG<span>.</span></h2></div><button class="cart-close" id="cart-close" type="button" aria-label="Cerrar bolsa">×</button></div><p class="cart-empty" id="cart-empty">Tu bolsa está vacía. Encuentra algo que te guste.</p><ul class="cart-items" id="cart-items"></ul><section class="shipping-form" aria-labelledby="shipping-title">
@@ -54,7 +54,10 @@
 <form id="shipping-details">
 <div class="shipping-fields">
 <label>Nombre completo<input name="fullName" autocomplete="name" required maxlength="100"></label>
-<label>Teléfono de contacto<input name="phone" type="tel" autocomplete="tel" required maxlength="20"></label>
+<label>Teléfono de contacto<input name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9 +()-]{10,20}" required maxlength="20"></label>
+<label>Correo electrónico<input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="tucorreo@ejemplo.com"></label>
+<label class="shipping-wide">Modalidad de entrega<select name="deliveryMethod" id="delivery-method" required><option value="domicilio">Envío a domicilio</option><option value="ocurre">Ocurre — recoger en sucursal</option></select></label>
+<div class="delivery-address shipping-fields" id="delivery-address">
 <label>Calle<input name="street" autocomplete="address-line1" required maxlength="120"></label>
 <label>Número exterior<input name="exterior" required maxlength="20"></label>
 <label>Número interior (opcional)<input name="interior" maxlength="20"></label>
@@ -63,7 +66,16 @@
 <label>Estado<input name="state" autocomplete="address-level1" required maxlength="100"></label>
 <label>Código postal<input name="postalCode" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" required maxlength="5" placeholder="5 dígitos"></label>
 <label class="shipping-wide">Referencias de entrega (opcional)<textarea name="references" rows="2" maxlength="240" placeholder="Entre calles, color de fachada, indicaciones..."></textarea></label>
-</div></form></section><div class="cart-bottom"><div class="cart-total"><span>SUBTOTAL CON PRECIO</span><strong id="cart-total">$0 MXN</strong></div><p>Precios en MXN. Puedes consultar pago en efectivo o solicitar datos para transferencia/depósito por WhatsApp. No se confirma ningún pago hasta verificarlo. El pago con tarjeta mediante Mercado Pago estará disponible cuando se configure la credencial segura y se validen inventario y entrega.</p><p id="checkout-status" class="checkout-status">Efectivo y transferencia: solicitud por WhatsApp. Tarjeta: pendiente de configuración.</p><div class="payment-actions"><button class="pay-card" id="pay-card" type="button" disabled title="Pendiente de configuración segura">TARJETA / MERCADO PAGO — PRÓXIMAMENTE</button><button class="pay-cash" id="pay-cash" type="button">SOLICITAR PAGO EN EFECTIVO ↗</button><button class="pay-transfer" id="pay-transfer" type="button">TRANSFERENCIA / DEPÓSITO ↗</button><button class="cart-clear" id="cart-clear" type="button">VACIAR BOLSA</button></div></div></dialog><div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<div class="delivery-ocurre shipping-fields" id="delivery-ocurre" hidden>
+<label>Paquetería preferida<input name="carrier" maxlength="80" placeholder="Ej. Estafeta, DHL, FedEx"></label>
+<label>Sucursal / punto Ocurre<input name="branch" maxlength="120" placeholder="Nombre de sucursal"></label>
+<label>Dirección de sucursal<input name="branchAddress" maxlength="180" placeholder="Calle y número"></label>
+<label>Ciudad / municipio de sucursal<input name="branchCity" maxlength="100"></label>
+<label>Estado de sucursal<input name="branchState" maxlength="100"></label>
+<label>Código postal de sucursal<input name="branchPostalCode" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="5 dígitos"></label>
+</div>
+</div></form></section><div class="cart-bottom"><div class="cart-total"><span>SUBTOTAL CON PRECIO</span><strong id="cart-total">$0 MXN</strong></div><p>Precios en MXN. Puedes consultar pago en efectivo o solicitar datos para transferencia/depósito por WhatsApp. No se confirma ningún pago hasta verificarlo. El pago con tarjeta mediante Mercado Pago estará disponible cuando se configure la credencial segura y se validen inventario y entrega.</p><p id="checkout-status" class="checkout-status">Efectivo y transferencia: solicitud por WhatsApp. Tarjeta: pendiente de configuración.</p><div class="payment-actions"><button class="pay-card" id="pay-card" type="button" disabled title="Pendiente de configuración segura">TARJETA / MERCADO PAGO — PRÓXIMAMENTE</button><button class="pay-cash" id="pay-cash" type="button">CONFIRMAR PEDIDO POR WHATSAPP ↗</button><button class="pay-transfer" id="pay-transfer" type="button">CONSULTAR TRANSFERENCIA / DEPÓSITO ↗</button><button class="cart-clear" id="cart-clear" type="button">VACIAR BOLSA</button></div></div></dialog><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <aside class="production-float" aria-label="Blue World By production Mr."><span class="production-float-dot" aria-hidden="true"></span><div class="production-float-copy"><small>BLUE WORLD</small><strong>BY PRODUCTION MR.</strong></div><span class="production-float-star" aria-hidden="true">✳</span></aside>
 <script src="catalog-products.js"></script>
 <script src="script.js"></script>
