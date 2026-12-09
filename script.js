@@ -12,7 +12,8 @@ filters.forEach(button=>button.addEventListener('click',()=>{
   document.querySelectorAll('.product-card').forEach(card=>{card.hidden=category!=='all'&&card.dataset.category!==category});
 }));
 
-const checkoutCatalog=Object.fromEntries((window.SNAKE_CATALOG_PRODUCTS||[]).map(product=>[product.name,{price:product.price,units:1,category:product.category,stock:product.stock}]));
+let checkoutCatalog={};
+function indexCheckoutCatalog(){checkoutCatalog=Object.fromEntries((window.SNAKE_CATALOG_PRODUCTS||[]).map(product=>[product.name,{id:product.id,price:Number(product.price),units:Number(product.units)||1,category:product.category,stock:Number(product.stock)||0}]));}
 
 function renderImportedCatalog(){
   const grid=document.querySelector('#product-grid');
@@ -27,15 +28,24 @@ function renderImportedCatalog(){
     const object=document.createElement('div');object.className='catalog-3d-object';
     const orb=document.createElement('span');orb.className='catalog-3d-orb';orb.setAttribute('aria-hidden','true');
     const face=document.createElement('strong');face.textContent=product.name;
-    object.append(orb,face);art.append(tag,object);
+    object.append(orb,face);
+    const photoKey=String(product.photoId||'').replace(/^photo-/,'');
+    const photoIndex=window.SNAKE_CATALOG_PHOTOS?.index?.[photoKey]??window.SNAKE_CATALOG_PHOTOS?.index?.[product.id];
+    if(Number.isInteger(photoIndex)){
+      const photo=document.createElement('div');photo.className='catalog-photo';
+      photo.setAttribute('role','img');photo.setAttribute('aria-label','Fotografía de '+product.name);
+      photo.style.backgroundImage='url("'+window.SNAKE_CATALOG_PHOTOS.sprite+'")';
+      photo.style.backgroundPosition=((photoIndex%5)*25)+'% '+(Math.floor(photoIndex/5)*(100/3))+'%';
+      art.append(tag,photo);
+    }else{art.append(tag,object);}
     const number=document.createElement('span');number.className='art-index';number.textContent=labels[product.category]||'BLUE WORLDS';art.append(number);
     const info=document.createElement('div');info.className='product-info';
     const nameWrap=document.createElement('div');const small=document.createElement('small');small.textContent=labels[product.category]||'BLUE WORLDS';
     const heading=document.createElement('h3');heading.textContent=product.name;nameWrap.append(small,heading);
     const price=document.createElement('strong');price.textContent=money(product.price)+' MXN';info.append(nameWrap,price);
     const description=document.createElement('p');description.className='product-price-detail';description.textContent=product.description||'Artículo de la colección Snake Island × Blue Worlds.';
-    const stock=document.createElement('p');stock.className='stock-line';stock.textContent='EXISTENCIAS EN ARCHIVO: '+product.stock.toLocaleString('es-MX');
-    const add=document.createElement('button');add.className='add-button';add.dataset.product=product.name;add.type='button';add.textContent='AÑADIR A LA BOLSA';
+    const available=Math.max(0,Number(product.stock)||0);const stock=document.createElement('p');stock.className='stock-line';stock.textContent='EXISTENCIAS DISPONIBLES: '+available.toLocaleString('es-MX');
+    const add=document.createElement('button');add.className='add-button';add.dataset.product=product.name;add.type='button';add.textContent=available>0?'AÑADIR A LA BOLSA':'AGOTADO';add.disabled=available<=0;
     const plus=document.createElement('span');plus.textContent='+';add.append(plus);
     card.append(art,info,description,stock,add);fragment.append(card);
   });
@@ -66,7 +76,7 @@ function renderCart(){
       const qty=document.createElement('b');qty.textContent=String(entry.quantity);
       const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','Aumentar cantidad');
       minus.addEventListener('click',()=>{entry.quantity--;if(entry.quantity<=0)cart.splice(index,1);renderCart()});
-      plus.addEventListener('click',()=>{if(entry.quantity<20){entry.quantity++;renderCart()}});
+      plus.addEventListener('click',()=>{const stock=checkoutCatalog[entry.name]?.stock??0;const units=entry.units||1;if(entry.quantity<20&&(entry.quantity+1)*units<=stock){entry.quantity++;renderCart()}else showToast('EXISTENCIAS INSUFICIENTES')});
       controls.append(minus,qty,plus);item.append(title,controls);list.append(item);
     });
   }
@@ -85,23 +95,44 @@ function addCatalogItem(name){
     if(sizes.length!==info.units||sizes.some(value=>!['chica','mediana','grande'].includes(value))){alert('Debes indicar exactamente '+info.units+' talla(s): chica, mediana o grande.');return}
   }
   const same=cart.find(item=>item.name===name&&JSON.stringify(item.sizes||[])===JSON.stringify(sizes));
-  if(same){if(same.quantity>=20){alert('Máximo 20 paquetes por línea.');return}same.quantity++}
-  else cart.push({name,price:info.price,units:info.units,category:info.category,sizes,quantity:1});
+  const nextQuantity=(same?.quantity||0)+1;
+  if(nextQuantity>20){alert('Máximo 20 paquetes por línea.');return}
+  if(info.stock<=0||nextQuantity*info.units>info.stock){alert('No hay existencias suficientes de '+name+'.');return}
+  if(same){same.quantity=nextQuantity}else cart.push({name,price:info.price,units:info.units,category:info.category,sizes,quantity:1});
   renderCart();dialog?.showModal();showToast('ARTÍCULO AÑADIDO A TU BOLSA');
 }
-document.querySelectorAll('.add-button[data-product]').forEach(button=>button.addEventListener('click',()=>addCatalogItem(button.dataset.product)));
+document.querySelector('#product-grid')?.addEventListener('click',event=>{const button=event.target.closest('.add-button[data-product]');if(button&&!button.disabled)addCatalogItem(button.dataset.product)});
 document.querySelectorAll('.inquiry-button').forEach(button=>button.addEventListener('click',()=>{
   const product=button.dataset.inquiry||'producto Merch Green';
   const message='Hola, usted está alcanzando el mundo azul. Quiero consultar precio, existencias y fotografías disponibles de '+product+' de Snake Island × Blue Worlds.';
-  window.open('https://wa.me/'+orderPhone+'?text='+encodeURIComponent(message),'_blank','noopener');
+  popup.location.href='https://wa.me/'+orderPhone+'?text='+encodeURIComponent(message);
 }));
 document.querySelector('#bag-open')?.addEventListener('click',()=>dialog?.showModal());
 document.querySelector('#cart-close')?.addEventListener('click',()=>dialog?.close());
 dialog?.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
 document.querySelector('#cart-clear')?.addEventListener('click',()=>{cart.length=0;renderCart()});
 const year=document.querySelector('#year');if(year)year.textContent=new Date().getFullYear();
+indexCheckoutCatalog();
 renderImportedCatalog();
 renderCart();
+
+// El catálogo compartido de Vercel Blob es la fuente prioritaria de precios y existencias.
+async function refreshSharedCatalog(){
+  try{
+    const response=await fetch('/api/catalog',{cache:'no-store',headers:{Accept:'application/json'}});
+    if(!response.ok)return;
+    const data=await response.json();
+    if(!Array.isArray(data.products)||!data.products.length)return;
+    const valid=data.products.filter(product=>product&&product.name&&Number.isFinite(Number(product.price))&&Number(product.price)>0);
+    if(!valid.length)return;
+    window.SNAKE_CATALOG_PRODUCTS=valid.map(product=>({...product,price:Number(product.price),stock:Math.max(0,Number(product.stock)||0),units:Math.max(1,Number(product.units)||1)}));
+    indexCheckoutCatalog();
+    cart.forEach(item=>{const current=checkoutCatalog[item.name];if(current)item.price=current.price});
+    renderImportedCatalog();
+    renderCart();
+  }catch(error){console.warn('Se conserva el catálogo local: no fue posible actualizar el inventario compartido.',error)}
+}
+refreshSharedCatalog();
 
 function orderLines(){return cart.map(item=>'- '+item.name+' × '+item.quantity+(item.sizes?.length?' / tallas por paquete: '+item.sizes.join(', '):'')+' — '+money(item.price*item.quantity))}
 function orderTotal(){return cart.reduce((sum,item)=>sum+item.price*item.quantity,0)}
@@ -122,12 +153,29 @@ function shippingSummary(){
   if(values.deliveryMethod==='ocurre')return common.concat(['Entrega: Ocurre / recoger en sucursal','Paquetería: '+values.carrier,'Sucursal: '+values.branch,'Dirección sucursal: '+values.branchAddress,'Ciudad: '+values.branchCity,'Estado: '+values.branchState,'C.P.: '+values.branchPostalCode]).join('\n');
   return common.concat(['Entrega: domicilio','Calle: '+values.street,'Número exterior: '+values.exterior,'Número interior: '+(values.interior||'No indicado'),'Colonia: '+values.neighborhood,'Municipio: '+values.municipality,'Estado: '+values.state,'Código postal: '+values.postalCode,'Referencias: '+(values.references||'No indicadas')]).join('\n');
 }
-function openWhatsApp(kind){
+async function openWhatsApp(kind){
   if(!cart.length){alert('Agrega primero un artículo a tu bolsa.');return}
   if(!shippingForm?.reportValidity())return;
+  const lines=orderLines();
+  const subtotal=orderTotal();
+  const shipping=shippingSummary();
+  const popup=window.open('about:blank','_blank');
+  if(!popup){alert('Permite las ventanas emergentes para continuar con WhatsApp.');return}
+  const submitButtons=[document.querySelector('#pay-cash'),document.querySelector('#pay-transfer')].filter(Boolean);
+  submitButtons.forEach(button=>button.disabled=true);
+  let orderId='';
+  try{
+    const reservation=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cart.map(item=>({name:item.name,quantity:item.quantity,sizes:item.sizes||[]})),kind})});
+    const result=await reservation.json();
+    if(!reservation.ok||!result.success)throw new Error(result.error||'No se pudo reservar el inventario.');
+    orderId=result.orderId||'';
+    if(Array.isArray(result.products)){window.SNAKE_CATALOG_PRODUCTS=result.products;indexCheckoutCatalog();renderImportedCatalog();}
+    cart.length=0;renderCart();
+  }catch(error){popup.close();alert(error.message);submitButtons.forEach(button=>button.disabled=false);return}
+  submitButtons.forEach(button=>button.disabled=false);
   const label=kind==='cash'?'Forma de pago solicitada: efectivo (por confirmar).':'Forma de pago solicitada: transferencia / depósito (solicitar datos oficiales).';
-  const message='Hola, usted está alcanzando el mundo azul. Quiero registrar un pedido de Snake Island × Blue Worlds.\n\nPRODUCTOS:\n'+orderLines().join('\n')+'\n\nSUBTOTAL: '+money(orderTotal())+'\n\nDATOS DEL CLIENTE Y ENVÍO:\n'+shippingSummary()+'\n\n'+label+'\nFavor de confirmar existencias, costo y plazo de envío nacional, y total final antes de pagar. Este mensaje es una solicitud de pedido, no una confirmación de pago.';
-  window.open('https://wa.me/'+orderPhone+'?text='+encodeURIComponent(message),'_blank','noopener');
+  const message='Hola, usted está alcanzando el mundo azul. Quiero registrar un pedido '+orderId+' de Snake Island × Blue Worlds.\\n\\nPRODUCTOS:\\n'+lines.join('\\n')+'\\n\\nSUBTOTAL: '+money(subtotal)+'\\n\\nDATOS DEL CLIENTE Y ENVÍO:\\n'+shipping+'\\n\\n'+label+'\\nEl inventario quedó reservado al registrar esta solicitud. Favor de confirmar el costo y plazo de envío nacional y el total final antes de pagar. Este mensaje es una solicitud de pedido, no una confirmación de pago.';
+  popup.location.href='https://wa.me/'+orderPhone+'?text='+encodeURIComponent(message);
 }
 document.querySelector('#pay-cash')?.addEventListener('click',()=>openWhatsApp('cash'));
 document.querySelector('#pay-transfer')?.addEventListener('click',()=>openWhatsApp('transfer'));
@@ -144,3 +192,15 @@ document.querySelector('#pay-card')?.addEventListener('click',async()=>{
     window.location.assign(data.init_point);
   }catch(error){alert(error.message+' Verifica la configuración segura de Mercado Pago y la validación de catálogo/entrega.');cardPay.disabled=false;cardPay.textContent='PAGAR CON TARJETA ↗'}
 });
+
+
+// Panel flotante accesible: navegación, bolsa y contacto.
+const floatToggle=document.querySelector('#production-float-toggle');
+const floatPanel=document.querySelector('#production-float-panel');
+function setFloatPanel(open){if(!floatToggle||!floatPanel)return;floatToggle.setAttribute('aria-expanded',String(open));floatPanel.hidden=!open;}
+floatToggle?.addEventListener('click',()=>setFloatPanel(floatToggle.getAttribute('aria-expanded')!=='true'));
+document.querySelector('#float-bag')?.addEventListener('click',()=>{setFloatPanel(false);dialog?.showModal()});
+document.querySelector('#float-shop')?.addEventListener('click',()=>setFloatPanel(false));
+document.querySelector('#float-whatsapp')?.addEventListener('click',()=>{const message='Hola, usted está alcanzando el mundo azul. Quiero información de Snake Island × Blue Worlds.';window.open('https://wa.me/'+orderPhone+'?text='+encodeURIComponent(message),'_blank','noopener');});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')setFloatPanel(false)});
+document.addEventListener('click',event=>{if(!event.target.closest('.production-float'))setFloatPanel(false)});
