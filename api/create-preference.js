@@ -1,18 +1,118 @@
 const catalog = {
-  "SUDADERAS 1 PIEZA": { price: 850, units: 1, category: "wear" },
-  "SUDADERAS 10 PIEZAS": { price: 4500, units: 10, category: "wear" },
-  "CAPS 3 PIEZAS": { price: 750, units: 3, category: "accessories" },
-  "CAPS 5 PIEZAS": { price: 1250, units: 5, category: "accessories" },
-  "PLAYERAS 1 PIEZA": { price: 950, units: 1, category: "wear" },
-  "PLAYERAS 3 PIEZAS": { price: 2800, units: 3, category: "wear" },
-  "SUÉTERES 1 PIEZA": { price: 950, units: 1, category: "wear" },
-  "SUÉTERES 3 PIEZAS": { price: 2800, units: 3, category: "wear" },
-  "DONUTS 5 PIEZAS": { price: 2500, units: 5, category: "merch-green" },
-  "DONUTS 10 PIEZAS": { price: 4500, units: 10, category: "merch-green" },
-  "PEPE 1 PIEZA": { price: 1000, units: 1, category: "merch-green" },
-  "PEPE MEDIA PIEZA": { price: 500, units: 0.5, category: "merch-green" },
-  "CUADRO 1 PIEZA": { price: 200, units: 1, category: "merch-green" },
-  "ESTAMPILLA GREEN 1 PIEZA": { price: 25, units: 1, category: "merch-green" }
+  "Dounots 1 pz": {
+    "price": 700,
+    "units": 1,
+    "category": "accessories",
+    "stock": 1000
+  },
+  "Dona 50 pz": {
+    "price": 15000,
+    "units": 1,
+    "category": "accessories",
+    "stock": 500
+  },
+  "Cuadro 1 pz": {
+    "price": 200,
+    "units": 1,
+    "category": "accessories",
+    "stock": 1000
+  },
+  "Sluguerss 1 pz": {
+    "price": 750,
+    "units": 1,
+    "category": "accessories",
+    "stock": 1000
+  },
+  "Higmam 50 pz": {
+    "price": 15000,
+    "units": 1,
+    "category": "accessories",
+    "stock": 1000
+  },
+  "Nena 3 pz": {
+    "price": 250,
+    "units": 1,
+    "category": "accessories",
+    "stock": 10000
+  },
+  "Pepe": {
+    "price": 1000,
+    "units": 1,
+    "category": "accessories",
+    "stock": 10000
+  },
+  "Babys 1 pz": {
+    "price": 650,
+    "units": 1,
+    "category": "accessories",
+    "stock": 1000
+  },
+  "Plumas": {
+    "price": 650,
+    "units": 1,
+    "category": "accessories",
+    "stock": 1000
+  },
+  "Mochila 1 pz": {
+    "price": 700,
+    "units": 1,
+    "category": "accessories",
+    "stock": 1000
+  },
+  "Litro Selecto": {
+    "price": 7500,
+    "units": 1,
+    "category": "accessories",
+    "stock": 10000
+  },
+  "Litros normal exterior": {
+    "price": 4000,
+    "units": 1,
+    "category": "accessories",
+    "stock": 1000
+  },
+  "Mayoreo": {
+    "price": 20000,
+    "units": 1,
+    "category": "accessories",
+    "stock": 1000
+  },
+  "Estampilla Green": {
+    "price": 25,
+    "units": 1,
+    "category": "collectibles",
+    "stock": 1000
+  },
+  "Second edition mood darkness full stock": {
+    "price": 1500,
+    "units": 1,
+    "category": "wear",
+    "stock": 1000
+  },
+  "First edition production by Blue World inc": {
+    "price": 1500,
+    "units": 1,
+    "category": "wear",
+    "stock": 1000
+  },
+  "Mayoreo babys": {
+    "price": 12500,
+    "units": 1,
+    "category": "accessories",
+    "stock": 1000
+  },
+  "Jetter 1 pz": {
+    "price": 500,
+    "units": 1,
+    "category": "collectibles",
+    "stock": 1000
+  },
+  "Caja Jetter 25 pz": {
+    "price": 9500,
+    "units": 1,
+    "category": "collectibles",
+    "stock": 1000
+  }
 };
 const sizes = new Set(["chica", "mediana", "grande"]);
 

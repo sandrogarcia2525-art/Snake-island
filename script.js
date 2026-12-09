@@ -12,22 +12,36 @@ filters.forEach(button=>button.addEventListener('click',()=>{
   document.querySelectorAll('.product-card').forEach(card=>{card.hidden=category!=='all'&&card.dataset.category!==category});
 }));
 
-const checkoutCatalog={
- 'SUDADERAS 1 PIEZA':{price:850,units:1,category:'wear'},
- 'SUDADERAS 10 PIEZAS':{price:4500,units:10,category:'wear'},
- 'CAPS 3 PIEZAS':{price:750,units:3,category:'caps'},
- 'CAPS 5 PIEZAS':{price:1250,units:5,category:'caps'},
- 'PLAYERAS 1 PIEZA':{price:950,units:1,category:'wear'},
- 'PLAYERAS 3 PIEZAS':{price:2800,units:3,category:'wear'},
- 'SUÉTERES 1 PIEZA':{price:950,units:1,category:'wear'},
- 'SUÉTERES 3 PIEZAS':{price:2800,units:3,category:'wear'},
- 'DONUTS 5 PIEZAS':{price:2500,units:5,category:'merch-green'},
- 'DONUTS 10 PIEZAS':{price:4500,units:10,category:'merch-green'},
- 'PEPE 1 PIEZA':{price:1000,units:1,category:'merch-green'},
- 'PEPE MEDIA PIEZA':{price:500,units:0.5,category:'merch-green'},
- 'CUADRO 1 PIEZA':{price:200,units:1,category:'merch-green'},
- 'ESTAMPILLA GREEN 1 PIEZA':{price:25,units:1,category:'merch-green'}
-};
+const checkoutCatalog=Object.fromEntries((window.SNAKE_CATALOG_PRODUCTS||[]).map(product=>[product.name,{price:product.price,units:1,category:product.category,stock:product.stock}]));
+
+function renderImportedCatalog(){
+  const grid=document.querySelector('#product-grid');
+  if(!grid)return;
+  const products=window.SNAKE_CATALOG_PRODUCTS||[];
+  const labels={accessories:'ACCESORIOS',collectibles:'COLECCIONABLES',wear:'BLUE WORLD / ROPA'};
+  const fragment=document.createDocumentFragment();
+  products.forEach((product,index)=>{
+    const card=document.createElement('article');card.className='product-card imported-product';card.dataset.category=product.category;
+    const art=document.createElement('div');art.className='product-art imported-art '+(product.category==='wear'?'imported-wear':product.category==='collectibles'?'imported-collectible':'imported-accessory');
+    const tag=document.createElement('span');tag.className='product-tag';tag.textContent='BLUE WORLDS / '+String(index+1).padStart(2,'0');
+    const object=document.createElement('div');object.className='catalog-3d-object';
+    const orb=document.createElement('span');orb.className='catalog-3d-orb';orb.setAttribute('aria-hidden','true');
+    const face=document.createElement('strong');face.textContent=product.name;
+    object.append(orb,face);art.append(tag,object);
+    const number=document.createElement('span');number.className='art-index';number.textContent=labels[product.category]||'BLUE WORLDS';art.append(number);
+    const info=document.createElement('div');info.className='product-info';
+    const nameWrap=document.createElement('div');const small=document.createElement('small');small.textContent=labels[product.category]||'BLUE WORLDS';
+    const heading=document.createElement('h3');heading.textContent=product.name;nameWrap.append(small,heading);
+    const price=document.createElement('strong');price.textContent=money(product.price)+' MXN';info.append(nameWrap,price);
+    const description=document.createElement('p');description.className='product-price-detail';description.textContent=product.description||'Artículo de la colección Snake Island × Blue Worlds.';
+    const stock=document.createElement('p');stock.className='stock-line';stock.textContent='EXISTENCIAS EN ARCHIVO: '+product.stock.toLocaleString('es-MX');
+    const add=document.createElement('button');add.className='add-button';add.dataset.product=product.name;add.type='button';add.textContent='AÑADIR A LA BOLSA';
+    const plus=document.createElement('span');plus.textContent='+';add.append(plus);
+    card.append(art,info,description,stock,add);fragment.append(card);
+  });
+  grid.replaceChildren(fragment);
+}
+
 const orderPhone='524181516612';
 const money=value=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0}).format(value);
 const cart=[];
@@ -86,6 +100,7 @@ document.querySelector('#cart-close')?.addEventListener('click',()=>dialog?.clos
 dialog?.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
 document.querySelector('#cart-clear')?.addEventListener('click',()=>{cart.length=0;renderCart()});
 const year=document.querySelector('#year');if(year)year.textContent=new Date().getFullYear();
+renderImportedCatalog();
 renderCart();
 
 function orderLines(){return cart.map(item=>'- '+item.name+' × '+item.quantity+(item.sizes?.length?' / tallas por paquete: '+item.sizes.join(', '):'')+' — '+money(item.price*item.quantity))}
