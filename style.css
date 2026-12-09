@@ -108,3 +108,20 @@
 .shipping-form{margin:24px 0;padding:22px;border:1px solid #343434;background:#101010}.shipping-form h3{margin:0 0 8px;font:18px "Archivo Black",sans-serif;letter-spacing:.02em}.shipping-form>p{margin:0 0 18px;color:#aaa;font-size:12px;line-height:1.6}.shipping-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.shipping-fields label{display:flex;flex-direction:column;gap:7px;color:#ddd;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.shipping-fields input,.shipping-fields textarea{width:100%;min-width:0;padding:12px;background:#080808;border:1px solid #444;color:#fff;border-radius:2px;font:14px "DM Sans",sans-serif;letter-spacing:0;text-transform:none}.shipping-fields input:focus,.shipping-fields textarea:focus{outline:2px solid var(--yellow);outline-offset:1px}.shipping-wide{grid-column:1/-1}@media(max-width:600px){.shipping-fields{grid-template-columns:1fr}.shipping-wide{grid-column:auto}.shipping-form{padding:16px}}
 
 #admin-catalogo[hidden]{display:none!important}.admin-entry{background:transparent;border:0;color:#888;font:inherit;font-size:8px;letter-spacing:1.2px;cursor:pointer;padding:8px}.admin-entry:hover{color:#d7ff00}
+
+/* Catálogo definitivo MERCH GREEN */
+.stock-line{margin:0 18px 10px;color:#a8c66b;font-size:8px;font-weight:800;letter-spacing:1px}
+.art-merch{background:radial-gradient(ellipse at 50% 45%,#183326,#101010 68%);color:#e4ff35}
+.merch-object{position:relative;z-index:1;display:grid;place-items:center;text-align:center;font-family:"Archivo Black",sans-serif;letter-spacing:-1px;text-shadow:2px 3px 0 #32105f,4px 7px 10px #000;box-shadow:0 18px 24px #000}
+.donut-object{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#171717 0 23%,#d7ff00 24% 39%,#ff70ba 40% 57%,#b6df00 58%);color:#111;font-size:23px;transform:rotate(-12deg)}
+.pepe-object{width:130px;height:185px;border-radius:48% 48% 22% 22%;background:linear-gradient(90deg,#d8d8d8,#fff 50%,#c7c7c7);color:#111;font-size:24px;border:5px solid #171717}
+.nena-object{width:180px;height:150px;border-radius:50%;background:#ff8db8;color:#68113a;font-size:24px;transform:rotate(-7deg)}
+.pen-object{width:34px;height:205px;border-radius:16px;background:linear-gradient(90deg,#7b2cff,#d7ff00,#7b2cff);color:#fff;font-size:11px;writing-mode:vertical-rl;transform:rotate(24deg)}
+.litro-object{width:175px;height:185px;background:linear-gradient(145deg,#282828,#080808);border:2px solid #777;color:#d7ff00;font-size:23px;transform:rotate(-4deg)}
+.cuadro-object{width:155px;height:190px;background:#101010;border:9px solid #d7ff00;color:#fff;font-size:23px}
+.stamp-object{width:155px;height:155px;background:#d7ff00;color:#111;border:5px dashed #111;font-size:23px;transform:rotate(8deg)}
+.cart-quantity{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.cart-quantity button{width:28px;height:28px;background:#171717;color:#d7ff00;border:1px solid #777;font-size:18px;cursor:pointer}
+.cart-quantity b{min-width:18px;text-align:center;color:#fff;font-size:12px}
+.cart-items li{align-items:center}
+@media(max-width:600px){.merch-object{transform:scale(.78)}.pen-object{transform:scale(.78) rotate(24deg)}.filters{row-gap:8px}}
