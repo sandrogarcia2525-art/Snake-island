@@ -29,15 +29,28 @@ function renderImportedCatalog(){
     const orb=document.createElement('span');orb.className='catalog-3d-orb';orb.setAttribute('aria-hidden','true');
     const face=document.createElement('strong');face.textContent=product.name;
     object.append(orb,face);
-    const photoKey=String(product.photoId||'').replace(/^photo-/,'');
-    const photoIndex=window.SNAKE_CATALOG_PHOTOS?.index?.[photoKey]??window.SNAKE_CATALOG_PHOTOS?.index?.[product.id];
-    if(Number.isInteger(photoIndex)){
-      const photo=document.createElement('div');photo.className='catalog-photo';
-      photo.setAttribute('role','img');photo.setAttribute('aria-label','Fotografía de '+product.name);
-      photo.style.backgroundImage='url("'+window.SNAKE_CATALOG_PHOTOS.sprite+'")';
-      photo.style.backgroundPosition=((photoIndex%5)*25)+'% '+(Math.floor(photoIndex/5)*(100/3))+'%';
+    // Prioriza la fotografía individual original o su URL HD; usa el sprite legado solo como respaldo.
+    const originalPhoto=product.photoData||product.photoUrl||product.imageUrl||product.image||product.imageVariants?.original||'';
+    const safePhoto=typeof originalPhoto==='string'&&(/^(https:\/\/|data:image\/(jpeg|png|webp|avif);base64,)/i).test(originalPhoto);
+    if(safePhoto){
+      const photo=document.createElement('img');photo.className='catalog-photo-image';
+      photo.alt='Fotografía original de '+product.name;photo.loading='lazy';photo.decoding='async';photo.draggable=false;
+      photo.referrerPolicy='no-referrer';photo.src=originalPhoto;
+      const variants=product.imageVariants||{};
+      if(variants.srcset&&typeof variants.srcset==='string')photo.srcset=variants.srcset;
+      photo.sizes='(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw';
       art.append(tag,photo);
-    }else{art.append(tag,object);}
+    }else{
+      const photoKey=String(product.photoId||'').replace(/^photo-/,'');
+      const photoIndex=window.SNAKE_CATALOG_PHOTOS?.index?.[photoKey]??window.SNAKE_CATALOG_PHOTOS?.index?.[product.id];
+      if(Number.isInteger(photoIndex)&&window.SNAKE_CATALOG_PHOTOS?.sprite){
+        const photo=document.createElement('div');photo.className='catalog-photo';
+        photo.setAttribute('role','img');photo.setAttribute('aria-label','Fotografía de '+product.name);
+        photo.style.backgroundImage='url("'+window.SNAKE_CATALOG_PHOTOS.sprite+'")';
+        photo.style.backgroundPosition=((photoIndex%5)*25)+'% '+(Math.floor(photoIndex/5)*(100/3))+'%';
+        art.append(tag,photo);
+      }else{art.append(tag,object);}
+    }
     const number=document.createElement('span');number.className='art-index';number.textContent=labels[product.category]||'BLUE WORLDS';art.append(number);
     const info=document.createElement('div');info.className='product-info';
     const nameWrap=document.createElement('div');const small=document.createElement('small');small.textContent=labels[product.category]||'BLUE WORLDS';
