@@ -125,3 +125,79 @@
 .cart-quantity b{min-width:18px;text-align:center;color:#fff;font-size:12px}
 .cart-items li{align-items:center}
 @media(max-width:600px){.merch-object{transform:scale(.78)}.pen-object{transform:scale(.78) rotate(24deg)}.filters{row-gap:8px}}
+
+
+/* SNAKE ISLAND — red / blue 3D visual edition */
+:root{--black:#050817;--white:#f4f7ff;--yellow:#ff304b;--purple:#1677ff;--gray:#aab8d8}
+body{background:#050817;color:#f4f7ff}
+.site-header{background:linear-gradient(110deg,#080d24 0%,#101b3d 58%,#160b25 100%);border-color:#233b70;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.brand b,.bag span,.hero h1 span,.hero-cta span,.manifesto h2 em,.shop-head h2 em,.contact h2 em{color:#ff304b}
+.main-nav a:hover,.bag:hover{color:#1684ff}
+.bag{border-color:#3979d8;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 5px 0 #07102b,0 9px 20px rgba(0,0,0,.35)}
+.hero{background:radial-gradient(ellipse at 50% 45%,#172b63 0%,#0a1230 48%,#050817 80%)}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,48,75,.12),transparent 38%,rgba(22,119,255,.18));}
+.hero h1,.manifesto h2,.shop-head h2,.contact h2,.contact-word{ text-shadow:1px 1px 0 #ff304b,2px 2px 0 #b9163b,3px 3px 0 #0c58c8,5px 7px 0 #07102b,9px 15px 22px rgba(0,0,0,.9); }
+.hero h1 span,.shop-head h2 em,.manifesto h2 em,.contact h2 em{text-shadow:1px 1px 0 #8bc2ff,2px 2px 0 #1677ff,3px 3px 0 #0b3d99,5px 7px 0 #07102b,9px 15px 22px #000}
+.hero-sub{color:#d8e5ff}
+.hero-cta{border-color:#3e8cff;background:linear-gradient(135deg,rgba(255,48,75,.16),rgba(22,119,255,.18));box-shadow:0 5px 0 #07102b,0 12px 25px rgba(0,0,0,.4)}
+.hero-cta:hover{background:linear-gradient(120deg,#ff304b,#1677ff);color:white;border-color:#9dcaff}
+.smiley.yellow{background:radial-gradient(circle at 30% 25%,#ff9aa8,#ff304b 58%,#a60d31);color:#ff304b}
+.smiley.purple{background:radial-gradient(circle at 30% 25%,#9acbff,#1677ff 58%,#082e86);color:#1677ff}
+.manifesto,.contact{background:linear-gradient(180deg,#050817,#09132f)}
+.manifesto-row p,.contact-row p{color:#c1cce5}
+.mini-face,.marquee{color:#ff405c}
+.marquee{border-color:#244b91;background:linear-gradient(90deg,rgba(255,48,75,.12),rgba(22,119,255,.16),rgba(255,48,75,.12));text-shadow:2px 3px 0 #09265c,4px 6px 0 #000}
+.shop-section{background:linear-gradient(155deg,#0a1230 0%,#080d20 48%,#10102c 100%)}
+.filters .filter{border-color:#31548f;box-shadow:0 3px 0 #050817}
+.filter.active,.filter:hover{background:linear-gradient(120deg,#ff304b,#1677ff);border-color:#7db5ff;color:#fff;box-shadow:0 4px 0 #07102b,0 8px 18px rgba(0,0,0,.4)}
+.product-art{background:radial-gradient(ellipse at 50% 38%,#1d397b 0%,#101a3d 55%,#080d20 100%);border:1px solid #263f78;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 0 #050817,0 20px 28px rgba(0,0,0,.45)}
+.art-tee,.art-cap,.art-tote,.art-stickers,.art-poster{background:radial-gradient(ellipse at 50% 38%,#193d7d,#0b1430 70%)}
+.art-hoodie{background:radial-gradient(ellipse at 50% 38%,#531e45,#111b3d 70%)}
+.product-tag,.art-index{color:#c2d6ff}
+.product-info{border-color:#29477f}
+.product-info h3{color:#f7f9ff;text-shadow:1px 1px 0 #ff304b,2px 3px 0 #0a3b94,4px 6px 9px #000}
+.product-info strong{color:#ff5268}
+.product-price-detail{color:#d3def5}
+.stock-line{color:#8abaff}
+.add-button{border-color:#2a4c88;color:#f6f8ff}
+.add-button span{color:#ff405c;text-shadow:1px 2px 0 #0b3c91}
+.add-button:hover{color:#77b6ff}
+.product-card{filter:drop-shadow(0 8px 9px rgba(0,0,0,.18))}
+.statement{background:radial-gradient(ellipse at 50% 50%,#12285a,#050817 72%)}
+.statement p strong{color:#ff304b;text-shadow:2px 2px 0 #0a54c1,4px 6px 0 #050817}
+.contact-row a{color:#ff536b}
+.contact-word{color:#182c5d}
+footer{background:#050817;border-color:#233b70}
+footer .brand b{color:#ff405c}
+.toast{background:linear-gradient(120deg,#ff304b,#1677ff);color:white;box-shadow:0 5px 0 #07102b,0 12px 25px #000}
+:focus-visible{outline-color:#5ca4ff}
+.cart-dialog{background:linear-gradient(145deg,#101d43,#080d20);border-color:#386dc2;box-shadow:0 25px 90px #000,0 0 0 1px rgba(255,48,75,.15)}
+.cart-head{border-color:#29477f}
+.cart-head h2 span{color:#ff405c}
+.cart-close{border-color:#4778c5}
+.cart-remove,.cart-clear{color:#ff5268;border-color:#4778c5}
+.cart-remove:hover,.cart-clear:hover{background:linear-gradient(120deg,#ff304b,#1677ff);color:white}
+.cart-items li{border-color:#29477f}
+.cart-total strong{color:#ff5268}
+.shipping-form{background:rgba(5,12,33,.8);border-color:#31548f}
+.shipping-fields input,.shipping-fields textarea{background:#070d20;border-color:#355b9d}
+.shipping-fields input:focus,.shipping-fields textarea:focus{outline-color:#5ca4ff}
+.pay-card,.admin-actions button,.admin-toolbar button,.import-label{background:linear-gradient(120deg,#ff304b,#1677ff);border-color:#76adff;color:white;box-shadow:0 4px 0 #07102b}
+.pay-cash{border-color:#ff405c;color:#ff6075}
+.pay-transfer{background:linear-gradient(120deg,#1264d8,#1677ff);border-color:#8bc2ff;color:white}
+.checkout-status{color:#8fc0ff}
+.admin-entry:hover{color:#ff405c}
+.catalog-admin{background:#08112b;border-color:#244b91}
+.admin-form{background:#060c20;border-color:#29477f}
+.admin-form input,.admin-form select,.admin-form textarea{background:#0b1532;border-color:#355b9d}
+.admin-form input:focus,.admin-form select:focus,.admin-form textarea:focus{border-color:#ff405c}
+.admin-lock{color:#8fc0ff}
+.admin-row-actions button{color:#ff5268;border-color:#355b9d}
+.admin-product-row{background:#08132f;border-color:#29477f}
+.admin-product-row span{color:#aabce0}
+.product-art:after{background:linear-gradient(135deg,rgba(255,255,255,.12),transparent 35%,rgba(22,119,255,.14));mix-blend-mode:screen}
+.tee,.hoodie,.cap,.flower-shirt,.merch-object,.poster{filter:drop-shadow(0 18px 12px rgba(0,0,0,.65));}
+.tee b,.hoodie b,.poster b,.poster span,.flower-shirt b{ text-shadow:1px 1px 0 #ff304b,2px 2px 0 #145ec7,4px 6px 8px rgba(0,0,0,.8)}
+.tee i,.flower-shirt i{color:#1677ff;text-shadow:2px 2px 0 #ff304b,4px 5px 0 #07102b}
+.cart-quantity button{background:#0c1a3d;color:#ff5268;border-color:#4778c5}
+@media(max-width:600px){.main-nav{background:#09132f;border-color:#31548f}.hero{background:radial-gradient(ellipse at 50% 45%,#172b63,#050817 80%)}}
