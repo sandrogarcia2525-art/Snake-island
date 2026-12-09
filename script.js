@@ -147,9 +147,28 @@ function shippingSummary(){
 async function openWhatsApp(kind){
   if(!cart.length){alert('Agrega primero un artículo a tu bolsa.');return}
   if(!shippingForm?.reportValidity())return;
+  const lines=orderLines();
+  const subtotal=orderTotal();
+  const shipping=shippingSummary();
   const popup=window.open('about:blank','_blank');
   if(!popup){alert('Permite las ventanas emergentes para continuar con WhatsApp.');return}
   const submitButtons=[document.querySelector('#pay-cash'),document.querySelector('#pay-transfer')].filter(Boolean);
+  submitButtons.forEach(button=>button.disabled=true);
+  let orderId='';
+  try{
+    const reservation=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cart.map(item=>({name:item.name,quantity:item.quantity,sizes:item.sizes||[]})),kind})});
+    const result=await reservation.json();
+    if(!reservation.ok||!result.success)throw new Error(result.error||'No se pudo reservar el inventario.');
+    orderId=result.orderId||'';
+    if(Array.isArray(result.products)){window.SNAKE_CATALOG_PRODUCTS=result.products;indexCheckoutCatalog();renderImportedCatalog();}
+    cart.length=0;renderCart();
+  }catch(error){popup.close();alert(error.message);submitButtons.forEach(button=>button.disabled=false);return}
+  submitButtons.forEach(button=>button.disabled=false);
+  const label=kind==='cash'?'Forma de pago solicitada: efectivo (por confirmar).':'Forma de pago solicitada: transferencia / depósito (solicitar datos oficiales).';
+  const message='Hola, usted está alcanzando el mundo azul. Quiero registrar un pedido '+orderId+' de Snake Island × Blue Worlds.\\n\\nPRODUCTOS:\\n'+lines.join('\\n')+'\\n\\nSUBTOTAL: '+money(subtotal)+'\\n\\nDATOS DEL CLIENTE Y ENVÍO:\\n'+shipping+'\\n\\n'+label+'\\nEl inventario quedó reservado al registrar esta solicitud. Favor de confirmar el costo y plazo de envío nacional y el total final antes de pagar. Este mensaje es una solicitud de pedido, no una confirmación de pago.';
+  popup.location.href='https://wa.me/'+orderPhone+'?text='+encodeURIComponent(message);
+}
+document.querySelector('#pay-cash'),document.querySelector('#pay-transfer')].filter(Boolean);
   submitButtons.forEach(button=>button.disabled=true);
   try{
     const reservation=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cart.map(item=>({name:item.name,quantity:item.quantity,sizes:item.sizes||[]})),kind})});
