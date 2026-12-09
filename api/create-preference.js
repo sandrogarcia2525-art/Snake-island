@@ -6,7 +6,11 @@ const catalog = {
   "PLAYERAS 1 PIEZA": { price: 950, units: 1, category: "wear" },
   "PLAYERAS 3 PIEZAS": { price: 2800, units: 3, category: "wear" },
   "SUÉTERES 1 PIEZA": { price: 950, units: 1, category: "wear" },
-  "SUÉTERES 3 PIEZAS": { price: 2800, units: 3, category: "wear" }
+  "SUÉTERES 3 PIEZAS": { price: 2800, units: 3, category: "wear" },
+  "DONUTS 5 PIEZAS": { price: 2500, units: 5, category: "merch-green" },
+  "DONUTS 10 PIEZAS": { price: 4500, units: 10, category: "merch-green" },
+  "CUADRO 1 PIEZA": { price: 200, units: 1, category: "merch-green" },
+  "ESTAMPILLA GREEN 1 PIEZA": { price: 25, units: 1, category: "merch-green" }
 };
 const sizes = new Set(["chica", "mediana", "grande"]);
 
@@ -30,10 +34,11 @@ module.exports = async function handler(req, res) {
   for (const item of items) {
     const product = catalog[item && item.name];
     const quantity = Number(item && item.quantity);
-    if (!product || !Number.isFinite(product.price) || product.price <= 0 || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+    if (!product || !Number.isFinite(product.price) || product.price <= 0 || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
       return res.status(400).json({ error: "Uno de los artículos no está disponible para pago en línea." });
     }
-    if (product.category === "wear" && (!Array.isArray(item.sizes) || item.sizes.length !== product.units * quantity || item.sizes.some(size => !sizes.has(size)))) {
+    if (product.units * quantity > 1000) return res.status(400).json({ error: "La cantidad supera las existencias configuradas." });
+    if (product.category === "wear" && (!Array.isArray(item.sizes) || item.sizes.length !== product.units || item.sizes.some(size => !sizes.has(size)))) {
       return res.status(400).json({ error: "Indica las tallas requeridas: chica, mediana o grande." });
     }
     preferenceItems.push({
