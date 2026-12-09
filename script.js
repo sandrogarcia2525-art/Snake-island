@@ -96,7 +96,7 @@ document.querySelector('#product-grid')?.addEventListener('click',event=>{const 
 document.querySelectorAll('.inquiry-button').forEach(button=>button.addEventListener('click',()=>{
   const product=button.dataset.inquiry||'producto Merch Green';
   const message='Hola, usted está alcanzando el mundo azul. Quiero consultar precio, existencias y fotografías disponibles de '+product+' de Snake Island × Blue Worlds.';
-  window.open('https://wa.me/'+orderPhone+'?text='+encodeURIComponent(message),'_blank','noopener');
+  popup.location.href='https://wa.me/'+orderPhone+'?text='+encodeURIComponent(message);
 }));
 document.querySelector('#bag-open')?.addEventListener('click',()=>dialog?.showModal());
 document.querySelector('#cart-close')?.addEventListener('click',()=>dialog?.close());
@@ -144,9 +144,22 @@ function shippingSummary(){
   if(values.deliveryMethod==='ocurre')return common.concat(['Entrega: Ocurre / recoger en sucursal','Paquetería: '+values.carrier,'Sucursal: '+values.branch,'Dirección sucursal: '+values.branchAddress,'Ciudad: '+values.branchCity,'Estado: '+values.branchState,'C.P.: '+values.branchPostalCode]).join('\n');
   return common.concat(['Entrega: domicilio','Calle: '+values.street,'Número exterior: '+values.exterior,'Número interior: '+(values.interior||'No indicado'),'Colonia: '+values.neighborhood,'Municipio: '+values.municipality,'Estado: '+values.state,'Código postal: '+values.postalCode,'Referencias: '+(values.references||'No indicadas')]).join('\n');
 }
-function openWhatsApp(kind){
+async function openWhatsApp(kind){
   if(!cart.length){alert('Agrega primero un artículo a tu bolsa.');return}
   if(!shippingForm?.reportValidity())return;
+  const popup=window.open('about:blank','_blank');
+  if(!popup){alert('Permite las ventanas emergentes para continuar con WhatsApp.');return}
+  const submitButtons=[document.querySelector('#pay-cash'),document.querySelector('#pay-transfer')].filter(Boolean);
+  submitButtons.forEach(button=>button.disabled=true);
+  try{
+    const reservation=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cart.map(item=>({name:item.name,quantity:item.quantity,sizes:item.sizes||[]})),kind})});
+    const result=await reservation.json();
+    if(!reservation.ok||!result.success)throw new Error(result.error||'No se pudo reservar el inventario.');
+    const updated=await fetch('/api/catalog',{cache:'no-store'}).then(response=>response.json());
+    if(Array.isArray(updated.products)){window.SNAKE_CATALOG_PRODUCTS=updated.products;indexCheckoutCatalog();renderImportedCatalog();}
+    cart.length=0;renderCart();
+  }catch(error){popup.close();alert(error.message);submitButtons.forEach(button=>button.disabled=false);return}
+  submitButtons.forEach(button=>button.disabled=false);
   const label=kind==='cash'?'Forma de pago solicitada: efectivo (por confirmar).':'Forma de pago solicitada: transferencia / depósito (solicitar datos oficiales).';
   const message='Hola, usted está alcanzando el mundo azul. Quiero registrar un pedido de Snake Island × Blue Worlds.\n\nPRODUCTOS:\n'+orderLines().join('\n')+'\n\nSUBTOTAL: '+money(orderTotal())+'\n\nDATOS DEL CLIENTE Y ENVÍO:\n'+shippingSummary()+'\n\n'+label+'\nFavor de confirmar existencias, costo y plazo de envío nacional, y total final antes de pagar. Este mensaje es una solicitud de pedido, no una confirmación de pago.';
   window.open('https://wa.me/'+orderPhone+'?text='+encodeURIComponent(message),'_blank','noopener');
@@ -166,3 +179,15 @@ document.querySelector('#pay-card')?.addEventListener('click',async()=>{
     window.location.assign(data.init_point);
   }catch(error){alert(error.message+' Verifica la configuración segura de Mercado Pago y la validación de catálogo/entrega.');cardPay.disabled=false;cardPay.textContent='PAGAR CON TARJETA ↗'}
 });
+
+
+// Panel flotante accesible: navegación, bolsa y contacto.
+const floatToggle=document.querySelector('#production-float-toggle');
+const floatPanel=document.querySelector('#production-float-panel');
+function setFloatPanel(open){if(!floatToggle||!floatPanel)return;floatToggle.setAttribute('aria-expanded',String(open));floatPanel.hidden=!open;}
+floatToggle?.addEventListener('click',()=>setFloatPanel(floatToggle.getAttribute('aria-expanded')!=='true'));
+document.querySelector('#float-bag')?.addEventListener('click',()=>{setFloatPanel(false);dialog?.showModal()});
+document.querySelector('#float-shop')?.addEventListener('click',()=>setFloatPanel(false));
+document.querySelector('#float-whatsapp')?.addEventListener('click',()=>{const message='Hola, usted está alcanzando el mundo azul. Quiero información de Snake Island × Blue Worlds.';window.open('https://wa.me/'+orderPhone+'?text='+encodeURIComponent(message),'_blank','noopener');});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')setFloatPanel(false)});
+document.addEventListener('click',event=>{if(!event.target.closest('.production-float'))setFloatPanel(false)});
