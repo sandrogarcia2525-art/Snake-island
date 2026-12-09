@@ -105,10 +105,28 @@ renderCart();
 
 function orderLines(){return cart.map(item=>'- '+item.name+' × '+item.quantity+(item.sizes?.length?' / tallas por paquete: '+item.sizes.join(', '):'')+' — '+money(item.price*item.quantity))}
 function orderTotal(){return cart.reduce((sum,item)=>sum+item.price*item.quantity,0)}
+const shippingForm=document.querySelector('#shipping-details');
+const deliveryMethod=document.querySelector('#delivery-method');
+const homeFields=document.querySelector('#delivery-address');
+const ocurreFields=document.querySelector('#delivery-ocurre');
+function syncDeliveryFields(){
+  const ocurre=deliveryMethod?.value==='ocurre';
+  if(homeFields){homeFields.hidden=ocurre;homeFields.querySelectorAll('input').forEach(field=>field.required=!ocurre&&field.name!=='interior'&&field.name!=='references')}
+  if(ocurreFields){ocurreFields.hidden=!ocurre;ocurreFields.querySelectorAll('input').forEach(field=>field.required=ocurre)}
+}
+deliveryMethod?.addEventListener('change',syncDeliveryFields);
+syncDeliveryFields();
+function shippingSummary(){
+  const values=Object.fromEntries(new FormData(shippingForm).entries());
+  const common=['Nombre: '+values.fullName,'Teléfono: '+values.phone,'Correo: '+values.email];
+  if(values.deliveryMethod==='ocurre')return common.concat(['Entrega: Ocurre / recoger en sucursal','Paquetería: '+values.carrier,'Sucursal: '+values.branch,'Dirección sucursal: '+values.branchAddress,'Ciudad: '+values.branchCity,'Estado: '+values.branchState,'C.P.: '+values.branchPostalCode]).join('\n');
+  return common.concat(['Entrega: domicilio','Calle: '+values.street,'Número exterior: '+values.exterior,'Número interior: '+(values.interior||'No indicado'),'Colonia: '+values.neighborhood,'Municipio: '+values.municipality,'Estado: '+values.state,'Código postal: '+values.postalCode,'Referencias: '+(values.references||'No indicadas')]).join('\n');
+}
 function openWhatsApp(kind){
   if(!cart.length){alert('Agrega primero un artículo a tu bolsa.');return}
-  const label=kind==='cash'?'Quiero consultar si es posible pagar en efectivo.':'Solicito los datos oficiales para transferencia o depósito.';
-  const message='Hola, usted está alcanzando el mundo azul. Quiero realizar esta consulta de pedido de Snake Island × Blue Worlds:\n'+orderLines().join('\n')+'\nTotal de productos: '+money(orderTotal())+'\n'+label+' Confirmen existencias, tallas y costo de envío antes de realizar cualquier pago.';
+  if(!shippingForm?.reportValidity())return;
+  const label=kind==='cash'?'Forma de pago solicitada: efectivo (por confirmar).':'Forma de pago solicitada: transferencia / depósito (solicitar datos oficiales).';
+  const message='Hola, usted está alcanzando el mundo azul. Quiero registrar un pedido de Snake Island × Blue Worlds.\n\nPRODUCTOS:\n'+orderLines().join('\n')+'\n\nSUBTOTAL: '+money(orderTotal())+'\n\nDATOS DEL CLIENTE Y ENVÍO:\n'+shippingSummary()+'\n\n'+label+'\nFavor de confirmar existencias, costo y plazo de envío nacional, y total final antes de pagar. Este mensaje es una solicitud de pedido, no una confirmación de pago.';
   window.open('https://wa.me/'+orderPhone+'?text='+encodeURIComponent(message),'_blank','noopener');
 }
 document.querySelector('#pay-cash')?.addEventListener('click',()=>openWhatsApp('cash'));
