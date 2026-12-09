@@ -15,7 +15,7 @@ window.SNAKE_CATALOG_PRODUCTS = [
     "description": "Mayoreo 50 piezas",
     "price": 15000,
     "stock": 500,
-    "photoId": ""
+    "photoId": "photo-63f68c23-e495-4c38-bc91-0ec06b6a963f"
   },
   {
     "id": "cuadro-1",
@@ -24,7 +24,7 @@ window.SNAKE_CATALOG_PRODUCTS = [
     "description": "",
     "price": 200,
     "stock": 1000,
-    "photoId": ""
+    "photoId": "photo-ac53cdef-5dbf-4aaa-8de9-c713e29a6d47"
   },
   {
     "id": "sluguerss-1",
@@ -33,7 +33,7 @@ window.SNAKE_CATALOG_PRODUCTS = [
     "description": "1 pz",
     "price": 750,
     "stock": 1000,
-    "photoId": ""
+    "photoId": "photo-3b43a3be-465c-4b95-b8a2-7bbee4ad7a1e"
   },
   {
     "id": "higmam-50",
@@ -42,7 +42,7 @@ window.SNAKE_CATALOG_PRODUCTS = [
     "description": "Mayo 50 pz",
     "price": 15000,
     "stock": 1000,
-    "photoId": ""
+    "photoId": "photo-4611203e-e80e-43ee-9d6d-aaa8b9781df8"
   },
   {
     "id": "nena-3",
@@ -51,7 +51,7 @@ window.SNAKE_CATALOG_PRODUCTS = [
     "description": "Compra mínima 3 pz",
     "price": 250,
     "stock": 10000,
-    "photoId": ""
+    "photoId": "photo-abcb7beb-3f9a-4b2b-bbcc-33908f5a36bf"
   },
   {
     "id": "pepe",
@@ -60,7 +60,7 @@ window.SNAKE_CATALOG_PRODUCTS = [
     "description": "",
     "price": 1000,
     "stock": 10000,
-    "photoId": ""
+    "photoId": "photo-9bef2ff0-c26e-48ec-9670-6afe8163faae"
   },
   {
     "id": "babys-1",
@@ -69,7 +69,7 @@ window.SNAKE_CATALOG_PRODUCTS = [
     "description": "5 pz por pack",
     "price": 650,
     "stock": 1000,
-    "photoId": ""
+    "photoId": "photo-6c4ef4e7-299e-4000-8e8a-6ced4cc6338f"
   },
   {
     "id": "plumas",
@@ -78,7 +78,7 @@ window.SNAKE_CATALOG_PRODUCTS = [
     "description": "1 pz",
     "price": 650,
     "stock": 1000,
-    "photoId": ""
+    "photoId": "photo-a6c345c7-bb5f-40be-95f2-42ccd4e9b38b"
   },
   {
     "id": "mochila-1",
@@ -87,7 +87,7 @@ window.SNAKE_CATALOG_PRODUCTS = [
     "description": "",
     "price": 700,
     "stock": 1000,
-    "photoId": ""
+    "photoId": "photo-8d11919c-6227-46dd-a489-9de0a51b86f9"
   },
   {
     "id": "litro-selecto",
@@ -96,7 +96,7 @@ window.SNAKE_CATALOG_PRODUCTS = [
     "description": "1 pz",
     "price": 7500,
     "stock": 10000,
-    "photoId": ""
+    "photoId": "photo-064ee509-10ad-46d4-bfea-425cb6711f17"
   },
   {
     "id": "litros-normal-exterior",
@@ -105,7 +105,7 @@ window.SNAKE_CATALOG_PRODUCTS = [
     "description": "1 pz",
     "price": 4000,
     "stock": 1000,
-    "photoId": ""
+    "photoId": "photo-a5e90881-9d66-4008-bda7-78e0cbd86d05"
   },
   {
     "id": "mayoreo",
@@ -114,7 +114,7 @@ window.SNAKE_CATALOG_PRODUCTS = [
     "description": "10 litros",
     "price": 20000,
     "stock": 1000,
-    "photoId": ""
+    "photoId": "photo-1ffd1483-49b8-4ec7-b44a-e232ca55bca1"
   },
   {
     "id": "estampilla-green",
@@ -123,7 +123,7 @@ window.SNAKE_CATALOG_PRODUCTS = [
     "description": "Calcomanía de la mercancía en inventario.",
     "price": 25,
     "stock": 1000,
-    "photoId": ""
+    "photoId": "photo-d536cda4-85d0-4914-8180-e755d2716aff"
   },
   {
     "id": "second-edition",
@@ -132,7 +132,7 @@ window.SNAKE_CATALOG_PRODUCTS = [
     "description": "Es una prenda que en cada presentación sea sudadera, playera, gorra llevarás el equipo de Blue-World inc, hay varias tallas desde chica, mediana, y grande para abarcar tu talla ideal sin complicaciones hay estas tres opciones de tamaño.",
     "price": 1500,
     "stock": 1000,
-    "photoId": ""
+    "photoId": "photo-8410d66c-6721-4d96-b617-cb9fce955f43"
   },
   {
     "id": "first-edition",
@@ -141,7 +141,7 @@ window.SNAKE_CATALOG_PRODUCTS = [
     "description": "Tallas en opción de tres tamaños para tu mejor comodidad, y elección de tamaño. Incluye la edición completa la compra First edition.",
     "price": 1500,
     "stock": 1000,
-    "photoId": ""
+    "photoId": "photo-c394ea35-8e90-4091-8fc9-9edc07623747"
   },
   {
     "id": "mayoreo-babys",
@@ -150,7 +150,7 @@ window.SNAKE_CATALOG_PRODUCTS = [
     "description": "25 pack de 5 pz",
     "price": 12500,
     "stock": 1000,
-    "photoId": ""
+    "photoId": "photo-01e719fd-a5d4-4ee4-bebd-ef33361bc22c"
   },
   {
     "id": "jetter-1",
