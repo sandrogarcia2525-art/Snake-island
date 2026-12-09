@@ -125,3 +125,7 @@
 .cart-quantity b{min-width:18px;text-align:center;color:#fff;font-size:12px}
 .cart-items li{align-items:center}
 @media(max-width:600px){.merch-object{transform:scale(.78)}.pen-object{transform:scale(.78) rotate(24deg)}.filters{row-gap:8px}}
+
+
+/* Firma flotante BLUE WORLD */
+.production-float{position:fixed;z-index:30;left:18px;bottom:18px;display:flex;align-items:center;gap:11px;min-width:210px;padding:13px 16px;background:rgba(7,7,7,.94);border:1px solid #b6df00;box-shadow:0 10px 34px rgba(0,0,0,.45),0 0 22px rgba(182,223,0,.12);backdrop-filter:blur(12px);color:#f7f5f2;pointer-events:none}.production-float-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#d7ff00;box-shadow:0 0 12px #d7ff00}.production-float-copy{display:flex;flex-direction:column;gap:3px}.production-float-copy small{font:9px 'Archivo Black',sans-serif;letter-spacing:1.8px;color:#d7ff00}.production-float-copy strong{font:10px 'DM Sans',sans-serif;font-weight:900;letter-spacing:1.2px}.production-float-star{margin-left:auto;color:#7b2cff;font-size:21px}@media(max-width:600px){.production-float{left:10px;bottom:10px;min-width:0;padding:10px 12px;gap:8px}.production-float-copy small{font-size:8px}.production-float-copy strong{font-size:9px}.production-float-star{font-size:17px}}
