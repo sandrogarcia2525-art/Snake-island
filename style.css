@@ -198,3 +198,20 @@
 .imported-art{background-color:#080b13;}
 @media(max-width:850px){.product-art{min-height:290px;}}
 @media(max-width:600px){.product-art{min-height:230px;}.catalog-photo{width:90%;height:82%;border-radius:10px;}}
+
+
+/* Calidad fotográfica del catálogo: conservar resolución, proporción y detalle de cada original. */
+.imported-art{background-color:#080b13;contain:paint;}
+.catalog-photo-image{
+  position:relative;z-index:1;display:block;width:90%;height:84%;max-width:100%;
+  object-fit:contain;object-position:center center;image-rendering:auto;
+  transform:none;filter:none;border:1px solid rgba(255,255,255,.18);
+  border-radius:12px;background:#080b13;
+  box-shadow:0 18px 32px rgba(0,0,0,.68),0 0 20px rgba(23,107,255,.16);
+  backface-visibility:hidden;
+}
+.catalog-photo{background-repeat:no-repeat;background-size:500% 400%;background-position:center;background-color:#080b13;image-rendering:auto;transform:none;filter:none;}
+.catalog-photo-image[loading="lazy"]{content-visibility:auto;}
+@media(max-width:850px){.catalog-photo-image{width:92%;height:86%;}}
+@media(max-width:600px){.product-art{min-height:250px;}.catalog-photo-image{width:92%;height:86%;border-radius:9px;}}
+@media(prefers-reduced-motion:reduce){.catalog-photo-image{transition:none;}}
