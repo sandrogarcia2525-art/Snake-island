@@ -18,7 +18,7 @@ function renderImportedCatalog(){
   const grid=document.querySelector('#product-grid');
   if(!grid)return;
   const products=window.SNAKE_CATALOG_PRODUCTS||[];
-  const labels={accessories:'ACCESORIOS',collectibles:'COLECCIONABLES',wear:'BLUE WORLD / ROPA'};
+  const labels={accessories:'MERCH GREEN FOR LIFE',collectibles:'COLECCIONABLES',wear:'BLUE WORLD / ROPA'};
   const fragment=document.createDocumentFragment();
   products.forEach((product,index)=>{
     const card=document.createElement('article');card.className='product-card imported-product';card.dataset.category=product.category;
