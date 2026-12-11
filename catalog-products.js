@@ -160,6 +160,60 @@ const products = [
     "price": 9500,
     "stock": 1000,
     "photoId": "photo-f9555adf-39bf-43c6-9ab7-ed946969021b"
+  },
+  {
+    "id": "e65d0d3f-fe89-4781-b8fa-c4669bf2d43c",
+    "name": "Promo 100 g outdor",
+    "category": "accessories",
+    "description": "1 pz",
+    "price": 1000,
+    "stock": 5000,
+    "photoId": "photo-e65d0d3f-fe89-4781-b8fa-c4669bf2d43c"
+  },
+  {
+    "id": "ab89e868-c6e1-4e9d-828c-c3a0427ece5b",
+    "name": "California honey",
+    "category": "accessories",
+    "description": "2 ml",
+    "price": 1000,
+    "stock": 650,
+    "photoId": "photo-ab89e868-c6e1-4e9d-828c-c3a0427ece5b"
+  },
+  {
+    "id": "d510b2fe-73c5-4dd9-8b5b-8e606fa95d04",
+    "name": "Pack mam 3 g",
+    "category": "accessories",
+    "description": "",
+    "price": 950,
+    "stock": 1000,
+    "photoId": "photo-d510b2fe-73c5-4dd9-8b5b-8e606fa95d04"
+  },
+  {
+    "id": "bfe9aaf9-1938-49ec-8fb7-d3894e31ef4d",
+    "name": "Pepe 1 olla",
+    "category": "accessories",
+    "description": "",
+    "price": 10000,
+    "stock": 10000,
+    "photoId": "photo-bfe9aaf9-1938-49ec-8fb7-d3894e31ef4d"
+  },
+  {
+    "id": "ff071c56-bac9-46d2-b4b5-42cb714c036a",
+    "name": "Sluguerrs mix",
+    "category": "accessories",
+    "description": "2 ml",
+    "price": 750,
+    "stock": 1000,
+    "photoId": "photo-ff071c56-bac9-46d2-b4b5-42cb714c036a"
+  },
+  {
+    "id": "a86a9a22-4fd5-46ff-89c0-7878e441fb0a",
+    "name": "Olla Gh",
+    "category": "accessories",
+    "description": "",
+    "price": 350,
+    "stock": 40000,
+    "photoId": "photo-a86a9a22-4fd5-46ff-89c0-7878e441fb0a"
   }
 ];
 if (typeof window !== "undefined") window.SNAKE_CATALOG_PRODUCTS = products;
